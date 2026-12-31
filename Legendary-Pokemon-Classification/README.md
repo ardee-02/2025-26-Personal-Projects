@@ -1,6 +1,6 @@
 # Predicting Legendary Pokémon with PyTorch
 
-**[▶ Watch Rishi’s presentation](https://youtu.be/bXRcND_xw8U)** · [Open the notebook](./BDA500_Project2_Group10_PokemonLegendary_NN.ipynb) · [Read the technical report](./BDA500_Group10_Legendary_Pokemon_Technical_Report.pdf) · [Explore predictions](./pokemon_predictions.csv)
+**[▶ Watch Rishi’s presentation](https://youtu.be/bXRcND_xw8U)** · [Open the notebook](./BDA500_Project2_Group10_PokemonLegendary_NN.ipynb) · [Read the technical report](./BDA500_Group10_Legendary_Pokemon_Technical_Report.pdf) · [Explore predictions](./pokemon_predictions.csv) · [Dataset Used (Kaggle)](https://www.kaggle.com/datasets/maca11/all-pokemon-dataset)
 
 A classifier that labels every Pokémon as ordinary scores **91.3% accuracy** on this dataset. It also misses all 70 legendaries. **How many rare cases can a neural network find, and how many false alarms will a reviewer have to check?**
 
