@@ -2,7 +2,7 @@
 
 **TSLA moved at least 2% from open to close in 38 of 100 sessions. AAPL did so in just 12.** I used PySpark to compare five stocks across the same trading dates, then built a live AAPL quote tracker with the Finnhub API.
 
-[Open the Databricks notebook](./stock_all_api_final_plz_no_more%281%29%281%29.ipynb) · [Explore the data](./data/) · **Rishi Raj Das**
+[Open the Databricks notebook](./Stock%20Market%20Analytics.ipynb) · [Explore the data](./data/) · **Rishi Raj Das**
 
 > [!IMPORTANT]
 > **Databricks Environment Notice**
