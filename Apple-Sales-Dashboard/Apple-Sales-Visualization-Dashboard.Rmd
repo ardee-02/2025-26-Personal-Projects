@@ -1,0 +1,262 @@
+---
+title: "Apple Sales Visualization Dashboard"
+output: 
+  flexdashboard::flex_dashboard:
+    storyboard: TRUE
+    orientation: rows
+    vertical_layout: fill
+runtime: shiny
+---
+
+```{r setup, include=FALSE}
+library(flexdashboard)
+library(dplyr)
+library(ggplot2)
+library(DT)
+library(plotly)
+library(shiny)
+apple_sales <- read.csv("apple_global_sales_dataset.csv")
+```
+
+# Metrics and Data Overview
+
+Column
+-----------------------------------------------------------------------
+
+
+```{r}
+
+numericInput("rows", "Select first 'n' row to see:", 500, min = 1, max = nrow(apple_sales))
+```
+
+### Revenue
+```{r}
+renderGauge({
+  selected_data <- head(apple_sales, input$rows)
+  
+  total_revenue <- sum(selected_data$revenue_usd, na.rm = TRUE)
+  max_revenue <- sum(apple_sales$revenue_usd, na.rm = TRUE)
+  
+  gauge(
+    value = total_revenue,
+    min = 0,
+    max = max_revenue,
+    symbol = "$",
+    label = "Revenue of Selected Rows",
+    sectors = gaugeSectors(
+      success = c(0.7 * max_revenue, max_revenue),
+      warning = c(0.4 * max_revenue, 0.7 * max_revenue),
+      danger = c(0, 0.4 * max_revenue)
+    )
+  )
+})
+```
+
+### Units Sold
+```{r}
+renderGauge({
+  selected_data <- head(apple_sales, input$rows)
+  
+  total_units <- sum(selected_data$units_sold, na.rm = TRUE)
+  max_units <- sum(apple_sales$units_sold, na.rm = TRUE)
+  
+  gauge(
+    value = total_units,
+    min = 0,
+    max = max_units,
+    label = "Units Sold of Selected Rows",
+    sectors = gaugeSectors(
+      success = c(0.7 * max_units, max_units),
+      warning = c(0.4 * max_units, 0.7 * max_units),
+      danger = c(0, 0.4 * max_units)
+    )
+  )
+})
+```
+
+
+### Total Revenue World Wide
+
+```{r}
+apple_sales %>%
+  summarise(Total_Revenue = sum(revenue_usd, na.rm = TRUE))
+```
+
+
+### Total Units Sold World Wide
+
+```{r}
+apple_sales %>%
+  summarise(Total_Units_Sold = sum(units_sold, na.rm = TRUE))
+```
+
+
+### Average Price for Items sold World Wide
+
+```{r}
+apple_sales %>%
+  summarise(Average_Price = mean(unit_price_usd, na.rm = TRUE))
+```
+
+Column {data-width=750}
+-----------------------------------------------------------------------
+### Data Table
+
+```{r}
+renderDT({
+  datatable(
+    head(apple_sales, n = input$rows),
+    filter = "top",
+    rownames = TRUE,
+    options = list(
+      pageLength = 10,
+      searching = TRUE,
+      autoWidth = TRUE,
+      scrollX = TRUE
+    )
+  )
+})
+
+```
+
+
+
+# Interactive Visualizations
+
+Row
+-------------------------------------------------------------------------------
+
+### YoY Revenue
+```{r}
+renderPlotly({
+  apple_sales$year <- as.numeric(apple_sales$year)
+  
+  yoy_data <- apple_sales %>% 
+    group_by(year) %>% 
+    summarise(total_revenue = sum(revenue_usd, na.rm = TRUE)) %>%
+    ungroup()
+  
+  p <- ggplot(data = yoy_data,
+              aes(x = year, y = total_revenue)) +
+    geom_line(color = 'blue') +
+    geom_point() + 
+    theme_minimal() +
+    scale_y_continuous(labels = scales::dollar) +
+    labs(
+      x = "Year",
+      y = "Revenue",
+      title = "Year over Year Revenue")
+})
+```
+
+### Revenue by Category
+```{r}
+renderPlotly({
+  category_data <- apple_sales %>% 
+    group_by(category) %>% 
+    summarise(total_revenue = sum(revenue_usd, na.rm = TRUE)) %>%
+    ungroup()
+  
+  p <- ggplot(data = category_data,
+              aes(x = category, y = total_revenue, color = category, fill = category)) +
+    geom_col() + 
+    scale_y_continuous(labels = scales::dollar) + 
+    theme_minimal() +
+    theme(legend.position = 'none') + 
+    labs(
+      x = "Category",
+      y = "Revenue",
+      title = "Revenue by Category")
+})
+```
+
+
+Row
+--------------------------------------------------------------------------------
+
+### Top Revenue by Country
+```{r}
+renderPlotly({
+  country_data <- apple_sales %>% 
+    group_by(country) %>% 
+    summarise(total_revenue = sum(revenue_usd, na.rm = TRUE)) %>%
+    ungroup() %>%
+    slice_head(n=10)
+  
+  p <- ggplot(data = country_data,
+              aes(x = reorder(country,total_revenue), y = total_revenue, fill = country)) +
+    geom_col() + 
+    coord_flip() + 
+    scale_y_continuous(labels = scales::dollar) + 
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1)) + 
+    theme(legend.position = 'none') +
+    labs(
+      x = "Country",
+      y = "Revenue",
+      title = "Revenue by Country")
+})
+```
+
+
+# Insights Storyboard
+
+Column {data-width=650}
+-----------------------------------------------------------------------
+
+
+### Units Sold by Sales Channel
+```{r}
+renderPlotly({
+  channel_data <- apple_sales %>%
+    group_by(sales_channel) %>%
+    summarise(total_units_sold = sum(units_sold, na.rm = TRUE)) %>%
+    ungroup() %>%
+    arrange(desc(total_units_sold))
+  
+  p <- ggplot(channel_data,
+              aes(x = reorder(sales_channel, total_units_sold),
+                  y = total_units_sold,
+                  fill = sales_channel)) +
+    geom_col() +
+    coord_flip() +
+    theme_minimal() +
+    theme(legend.position = "none") +
+    labs(
+      title = "Total Units Sold by Sales Channel",
+      x = "Sales Channel",
+      y = "Units Sold"
+    )
+  
+  ggplotly(p)
+})
+```
+***
+This bar plot shows which sales channels sell the highest number of Apple products. It helps compare how customers prefer to purchase products, such as through Apple Store, online platforms, or third-party retailers. The channel with the highest units sold appears to be the strongest distribution method, while lower-performing channels may need more attention or different sales strategies.
+
+### Return Status by Customer Segment
+```{r}
+renderPlotly({
+  return_data <- apple_sales %>%
+    group_by(customer_segment, return_status) %>%
+    summarise(total_orders = n()) %>%
+    ungroup()
+  
+  p <- ggplot(return_data,
+              aes(x = customer_segment,
+                  y = total_orders,
+                  fill = return_status)) +
+    geom_col(position = "dodge") +
+    theme_minimal() +
+    labs(
+      title = "Return Status by Customer Segment",
+      x = "Customer Segment",
+      y = "Number of Orders",
+      fill = "Return Status"
+    )
+  
+  ggplotly(p)
+})
+```
+***
+*** This grouped bar chart shows how return status differs across customer segments such as Individual, Business, Education, and Government. It helps identify whether some customer groups are more likely to keep, return, or exchange products than others. This is useful for understanding customer behavior and can support decisions related to customer service, product satisfaction, and return policy planning.
