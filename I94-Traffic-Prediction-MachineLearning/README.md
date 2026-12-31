@@ -2,7 +2,7 @@
 
 **How much does a more complex model improve traffic predictions?** On westbound I-94 between Minneapolis and St. Paul, adding polynomial weather features reduced cross-validation RMSE by just **0.40 vehicles per hour** compared with linear regression. The simpler model captured nearly the same patterns.
 
-[Explore the notebook](./BDA500_Group10_Project.ipynb) · [Read the report](./BDA500_Group10_Project_Report.pdf) · [Compare all 18 configurations](./BDA500_Group10_Model_Comparison.xlsx) · [Download the data](./Metro_Interstate_Traffic_Volume.csv)
+[Explore the notebook](./BDA500_Group10_Project.ipynb) · [Read the report](./BDA500_Group10_Project_Report.pdf) · [Compare all 18 configurations](./BDA500_Group10_Model_Comparison.xlsx) · [Download the data](./[Metro_Interstate_Traffic_Volume.csv](https://www.kaggle.com/code/ramyahr/metro-interstate-traffic-volume/input))
 
 **BDA500 · Group 10** · Rishi Raj Das, Duy Bao Khang Nguyen and Luka Lazarev
 
