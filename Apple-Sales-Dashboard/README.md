@@ -1,6 +1,6 @@
 # Apple Sales Dashboard in R
 
-**[Launch the live Shiny dashboard ↗](https://dvpzhu-rishi0raj-das.shinyapps.io/Apple-Sales-Visualization-Dashboard/)** · [View the R Markdown source](./Apple-Sales-Visualization-Dashboard.Rmd) · [Download the CSV](./apple_global_sales_dataset.csv)
+**[Published Live Dashboard Link ↗](https://dvpzhu-rishi0raj-das.shinyapps.io/Apple-Sales-Visualization-Dashboard/)** · [View the R Markdown source](./Apple-Sales-Visualization-Dashboard.Rmd) · [Download the CSV](./apple_global_sales_dataset.csv)
 
 **Rishi Raj Das** · R · Shiny · dplyr · ggplot2 · Plotly · DT · flexdashboard
 
