@@ -1,0 +1,42 @@
+column,dtype,missing,example,description,role
+abilities,str,0,"['Overgrow', 'Chlorophyll']",List of abilities (stored as text),dropped
+against_bug,float64,0,1.0,Damage multiplier taken from bug-type attacks,feature (main set)
+against_dark,float64,0,1.0,Damage multiplier taken from dark-type attacks,feature (main set)
+against_dragon,float64,0,1.0,Damage multiplier taken from dragon-type attacks,feature (main set)
+against_electric,float64,0,0.5,Damage multiplier taken from electric-type attacks,feature (main set)
+against_fairy,float64,0,0.5,Damage multiplier taken from fairy-type attacks,feature (main set)
+against_fight,float64,0,0.5,Damage multiplier taken from fight-type attacks,feature (main set)
+against_fire,float64,0,2.0,Damage multiplier taken from fire-type attacks,feature (main set)
+against_flying,float64,0,2.0,Damage multiplier taken from flying-type attacks,feature (main set)
+against_ghost,float64,0,1.0,Damage multiplier taken from ghost-type attacks,feature (main set)
+against_grass,float64,0,0.25,Damage multiplier taken from grass-type attacks,feature (main set)
+against_ground,float64,0,1.0,Damage multiplier taken from ground-type attacks,feature (main set)
+against_ice,float64,0,2.0,Damage multiplier taken from ice-type attacks,feature (main set)
+against_normal,float64,0,1.0,Damage multiplier taken from normal-type attacks,feature (main set)
+against_poison,float64,0,1.0,Damage multiplier taken from poison-type attacks,feature (main set)
+against_psychic,float64,0,2.0,Damage multiplier taken from psychic-type attacks,feature (main set)
+against_rock,float64,0,1.0,Damage multiplier taken from rock-type attacks,feature (main set)
+against_steel,float64,0,1.0,Damage multiplier taken from steel-type attacks,feature (main set)
+against_water,float64,0,0.5,Damage multiplier taken from water-type attacks,feature (main set)
+attack,int64,0,49,Base Attack,feature (main set)
+base_egg_steps,int64,0,5120,Steps to hatch an egg,leakage set only
+base_happiness,int64,0,70,Base friendship,leakage set only
+base_total,int64,0,318,Sum of the 6 base stats,feature (main set)
+capture_rate,str,0,45,Capture rate (higher = easier); Minior has a text value,leakage set only
+classfication,str,0,Seed Pokémon,Sun/Moon Pokédex classification (sic),dropped
+defense,int64,0,49,Base Defense,feature (main set)
+experience_growth,int64,0,1059860,Experience needed to reach level 100,leakage set only
+height_m,float64,20,0.7,Height in metres,feature (main set)
+hp,int64,0,45,Base HP,feature (main set)
+japanese_name,str,0,Fushigidaneフシギダネ,Japanese name,dropped
+name,str,0,Bulbasaur,English name,ID only (dropped)
+percentage_male,float64,98,88.1,% of species that is male; blank = genderless,leakage set (as is_genderless)
+pokedex_number,int64,0,1,National Pokédex number,dropped
+sp_attack,int64,0,65,Base Special Attack,feature (main set)
+sp_defense,int64,0,65,Base Special Defense,feature (main set)
+speed,int64,0,45,Base Speed,feature (main set)
+type1,str,0,grass,Primary type,feature (main set)
+type2,str,384,poison,Secondary type; blank = single-type,feature (main set)
+weight_kg,float64,20,6.9,Weight in kg,feature (main set)
+generation,int64,0,1,Generation introduced (1-7),feature (main set)
+is_legendary,int64,0,0,"TARGET: 1 = legendary, 0 = not",target
