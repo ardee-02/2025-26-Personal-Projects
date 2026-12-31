@@ -4,9 +4,19 @@
 
 [Open the Databricks notebook](./stock_all_api_final_plz_no_more%281%29%281%29.ipynb) · [Explore the data](./data/) · **Rishi Raj Das**
 
+> [!IMPORTANT]
+> **Databricks Environment Notice**
+>
+> This project was developed and executed on **Databricks** using Apache Spark and PySpark. For the best experience and compatibility, running this notebook within the Databricks environment is recommended.
+>
+> If you would like to run this project yourself, feel free to create a free account using [Databricks Free Edition](https://www.databricks.com/learn/free-edition).
+
 > [!NOTE]
-> **Databricks visualization notice**  
-> I built the plots in Databricks using Plotly, Matplotlib and native Databricks display code such as `display(fig)`. Other IDEs and GitHub may not render the interactive charts or refresh the live plot. The images below are static copies of the notebook outputs.
+> **Visualization & Plot Rendering Notice**
+>
+> The visualizations in this notebook were created using Plotly, Matplotlib, and Databricks-native display functionality, including `display(fig)`. As a result, some interactive visualizations and live-updating plots may not render correctly in other IDEs or GitHub's notebook preview.
+>
+> Static versions of the original visualizations are included in this README for accessibility and reference.
 
 ## Which stocks made the biggest moves?
 
